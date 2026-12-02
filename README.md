@@ -9,27 +9,29 @@ Entries close Friday 4 Dec 2026 01:00 WIB.
 
 Long-only EMA crossover on 1-minute closes:
 
-- **Entry (full size):** EMA(30) crosses above EMA(120), on the cross bar only.
-- **Exit (whole position):** EMA(30) crosses back below EMA(120), or
-  take-profit **+1.2%** over cost, or stop-loss **−0.8%** under cost.
+- **Entry (full size):** EMA(55) crosses above EMA(95), on the cross bar only.
+- **Exit (whole position):** EMA(55) crosses back below EMA(95), or
+  take-profit **+0.3%** over cost, or stop-loss **−0.8%** under cost.
 - Max slippage 100 bps per order. One position, one symbol (CBBTC).
 
 ## Why
 
-The frozen dev window is flat overall (buy-and-hold nets −$2.77 after
-costs) but moves in multi-hour legs of ~1.5%. A full-size round trip costs
-~43 bps (4 bps fee + 2 bps slippage + ~16 bps impact per side at the dev
-pool depth of ~$650k), so only moves well above that pay. Fast systems all
-lose on dev — EMA 8/21 −$86, RSI/Bollinger −$48, ADX momentum −$22,
-1-minute jump momentum −$20 or worse. This slow cross trades only 4 round
-trips on dev and the whole parameter neighbourhood (fast 25–50, slow 90–150,
-TP 1.0–1.2%) is positive there.
+The frozen dev window for this round (1 Dec 18:00 UTC – 2 Dec 18:00 UTC)
+drifts down −1.56% ($60,467 → $59,525) in small legs (best 4h leg only
++0.31%). The previous round's EMA 30/120 with TP +1.2% lost −$29.40 here
+because the +1.2% TP never fires and every round trip bleeds to the stop —
+all 24 combinations of fast 25–50, slow 90–150, TP 1.0–1.2% lost
+(−$28.90..−$42.62). A tight +0.3% TP banks the small up-moves instead:
+5 round trips, 4 winners. The neighbourhood is a small plateau, not one
+point (fast 55–57, slow 95–110 at TP +0.3% all positive), but the TP is
+knife-edge: +0.2% gives −$0.62 and +0.4% gives −$22.07. Honest caveat:
+this is a dev-gate pass on a choppy down window, not a robust edge.
 
 ## Dev result (official `grade-local`, process driver)
 
-- Net PnL: **+$14.55 USDC** (official grade-local log kept in the build notes)
-- Trades: 8 (4 round trips), max drawdown: 1.17%
-- Buy-and-hold on the same window: −$2.77; best house baseline (momentum): −$3.26
+- Net PnL: **+$2.13 USDC** (official grade-local, commit below)
+- Trades: 10 (5 round trips), win rate 0.80, max drawdown: 1.06%
+- Previous round's parameters on this window: −$29.40; buy-and-hold ≈ −$24
 
 ## Files
 

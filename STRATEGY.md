@@ -48,6 +48,20 @@ what it captures, and it sits in cash through the down-legs. The
 parameter neighbourhood is broad (fast 25–50, slow 90–150 mostly
 positive on dev), so the choice is not a single lucky point.
 
-## Final parameters
+## Final parameters (this round)
 
-FAST_BARS=30, SLOW_BARS=120, TP=+1.2%, SL=−0.8%, full size, slippage 100 bps.
+FAST_BARS=55, SLOW_BARS=95, TP=+0.3%, SL=−0.8%, full size, slippage 100 bps.
+Official grade-local on the new dev window: **+$2.13**, 10 trades, max DD 1.06%.
+
+## Re-tuning log (this round's dev window, official grade-local)
+
+- Carried-over EMA 30/120, TP +1.2%, SL −0.8%: **−$29.40**, 12 trades, win rate 0.
+- Grid fast 25–50 × slow 90–150 × TP 1.0–1.2%: all negative, best −$28.90
+  (25/120 and 40/90); TP never fires in this window.
+- Offline simulator (fee 4 bps + impact ~15 bps/side, calibrated to the
+  official 30/120 run within $0.40) pointed at TP +0.3%, fast ~55–70,
+  slow ~80–100; verified officially: 60/90 +$0.54, 70/80 +$0.50,
+  55/100 +$1.61, 65/90 +$0.73, **55/95 +$2.13**, 55/96 +$2.07,
+  55/97 +$1.58, 55/98 +$1.65, 56/95 +$1.65, 57/95 +$1.65.
+- TP sensitivity at 60/90: +0.2% −$0.62, +0.3% +$0.54, +0.4% −$22.07,
+  +0.5% −$18.87 — the TP is knife-edge; see caveat in main.ts.
